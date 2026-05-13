@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Secure Communications</title>
+</head>
+<body style="background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; text-align: center;">
+
+    <!-- Navigation Menu (Consistency is key!) -->
+    <nav style="background-color: #161b22; padding: 20px; border-bottom: 2px solid #238636;">
+        <a href="index.html" style="color: #8b949e; margin: 0 15px; text-decoration: none;">HOME</a>
+        <a href="projects.html" style="color: #8b949e; margin: 0 15px; text-decoration: none;">PROJECTS</a>
+        <a href="contact.html" style="color: #238636; margin: 0 15px; text-decoration: none; font-weight: bold;">CONTACT</a>
+    </nav>
+
+    <main style="max-width: 600px; margin: 50px auto; padding: 40px; background-color: #161b22; border: 1px solid #30363d; border-radius: 12px;">
+        
+        <h2 style="color: #ffffff;">Secure Messaging Portal</h2>
+        <p style="color: #8b949e; margin-bottom: 30px;">Leave an encrypted message below.</p>
+
+        <!-- The Contact Form -->
+        <div style="text-align: left;">
+            <label style="display: block; margin-bottom: 5px; color: #238636;">Sender Alias:</label>
+            <input type="text" id="name" placeholder="Your Name" style="width: 100%; padding: 10px; margin-bottom: 20px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 5px;">
+
+            <label style="display: block; margin-bottom: 5px; color: #238636;">Message Payload:</label>
+            <textarea id="message" rows="5" placeholder="Type your message..." style="width: 100%; padding: 10px; margin-bottom: 20px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 5px;"></textarea>
+
+            <button onclick="sendSignal()" style="width: 100%; padding: 12px; background-color: #238636; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                SEND ENCRYPTED SIGNAL
+            </button>
+        </div>
+
+        <!-- Success Message Placeholder -->
+        <p id="statusMsg" style="margin-top: 20px; color: #00ff00; font-family: monospace; display: none;"></p>
+
+    </main>
+
+    <!-- Simple JavaScript for Interactivity -->
+    <script>
+        function sendSignal() {
+            const name = document.getElementById('name').value;
+            const status = document.getElementById('statusMsg');
+
+            if(name === "") {
+                alert("Please enter an alias!");
+                return;
+            }
+
+            // Make the message visible and change text
+            status.style.display = "block";
+            status.innerText = "> Sending... \n> Packet Delivered. \n> Thank you, " + name + ".";
+        }
+    </script>
+
+</body>
+</html>
